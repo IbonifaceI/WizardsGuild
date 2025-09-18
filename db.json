@@ -1,0 +1,37 @@
+{
+  "orders": [
+    {
+      "id": 1,
+      "title": "Invisibility Potion",
+      "description": "Help Professor Snape brew an invisibility potion.",
+      "customerName": "Severus Snape",
+      "assignee": { "name": "Hermione Granger", "avatar": "images/wizard_avatar2.png" },
+      "status": "In Progress",
+      "reward": "10 points to Gryffindor",
+      "deadline": "2025-12-31T23:59:59Z",
+      "createdAt": "2025-08-15T12:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Basilisk Hunt",
+      "description": "Venture into Hogwarts' dungeons to catch a basilisk.",
+      "customerName": "Albus Dumbledore",
+      "assignee": { "name": "Harry Potter", "avatar": "images/wizard_avatar.png" },
+      "status": "Completed",
+      "reward": "20 points to Gryffindor",
+      "deadline": "2025-11-30T23:59:59Z",
+      "createdAt": "2025-08-16T14:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Return of the Phoenix",
+      "description": "Bring Albus's phoenix back to Hogwarts.",
+      "customerName": "Ministry of Magic",
+      "assignee": { "name": "Ron Weasley", "avatar": "images/wizard_avatar1.png" },
+      "status": "Pending",
+      "reward": "15 points to Gryffindor",
+      "deadline": "2025-10-15T23:59:59Z",
+      "createdAt": "2025-08-17T16:00:00Z"
+    }
+  ]
+}

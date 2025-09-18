@@ -1,0 +1,193 @@
+/* Импортируем шрифт */
+@import url('https://fonts.google.com/specimen/Imperial+Script?categoryFilters=Feeling:%2FExpressive%2FFancy');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Imperial Script', cursive;
+  line-height: 1.6;
+  color: white;
+  background-image: url('images/background.jpg'); /* вставьте вашу картинку */
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* Виньетка на фон */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3256px;
+  height: 6256px;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6));
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+
+.guild-header {
+  text-align: center;
+  margin-top: 2em;
+}
+
+.guild-title {
+  font-size: 3.5rem;
+  letter-spacing: 0.1em;
+  color: orange; /* оранжевый цвет */
+  text-shadow: 2px 2px 5px rgba(255, 0, 0, 0.5); /* красная полупрозрачная тень */
+  animation: pulseShadow 2s infinite alternate; /* анимируем тень */
+}
+
+/* Анимация пульсации тени */
+@keyframes pulseShadow {
+  0%, 100% {
+    text-shadow: 1px 1px 3px rgba(248, 168, 7, 0.65);
+  }
+  50% {
+    text-shadow: 2px 2px 10px rgb(255, 162, 0); /* яркая вспышка тени */
+  }
+}
+
+.orders-section {
+  display: flex;                 /* создаёт горизонтальную прокрутку */
+  gap: 1rem;                    /* задаёт расстояние между карточками */
+  padding: 2rem;                /* внутренние отступы секции */
+}
+
+.order-card {
+  width: 250px;                 /* фиксируем ширину каждой карточки */
+  margin-top: 15px;
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  display: inline-block;
+  vertical-align: middle;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5), /* оригинальная тень */
+              0 0 5px 2px orangered; /* новая яркая оранжевая тень */
+  border: 2px solid goldenrod;
+  border-radius: 50px;
+}
+
+.avatar img {
+  max-width: 50px;
+  border-radius: 50%; /* округляем изображение */
+  margin-right: 1rem;
+}
+
+.order-info {
+  display: flex; /* делаем дочерним flex-контейнером */
+  align-items: baseline; /* выравниваем элементы по базовой линии */
+  gap: 0.5rem; /* расстояние между элементами */
+}
+
+.actions {
+  margin-top: auto; /* опускаем кнопки вниз карточки */
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Основной стиль для обеих кнопок */
+.actions button {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  color: goldenrod; /* золотой цвет текста */
+  font-family: 'Montserrat', sans-serif; /* применяем новый шрифт */
+  font-weight: 500; /* чуть утолщённый вес шрифта */
+  font-size: 16px; /* размер шрифта */
+  padding: 0.5rem 1rem; /* внутренний отступ */
+  transition: all 0.3s ease-in-out; /* плавный переход */
+  border-radius: 5px; /* скруглённые углы */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* лёгкая тень */
+}
+
+/* Красивая подсветка при наведении */
+.actions button:hover {
+  background-color: rgba(255, 165, 0, 0.1); /* полупрозрачный оранжевый фон */
+  transform: translateY(-2px); /* кнопка приподнимается вверх */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* увеличенная тень */
+}
+
+/* Стилизация активной кнопки */
+.actions button.active {
+  background-color: rgba(255, 165, 0, 0.2); /* активный оранжевый фон */
+  color: rgba(38, 37, 37, 0.801); /* белый текст на активированной кнопке */
+  border-radius: 10px;
+}
+
+/* Стилизация кнопок отдельно */
+.edit-btn {
+  margin-right: 10px; /* отступ между Edit и Delete */
+}
+
+.delete-btn {
+  color: tomato; /* красный цвет для кнопки удаления */
+}
+
+.delete-btn:hover {
+  background-color: rgba(255, 99, 71, 0.1); /* полупрозрачный красный фон */
+}
+
+.modal-container {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.close-modal {
+  color: red;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
